@@ -20,7 +20,7 @@ export const ROLES = ['Full Stack Developer', 'Frontend Engineer', 'Cybersecurit
 export const STATS = [
   { value: '3+', label: 'Years learning' },
   { value: '20+', label: 'Projects completed' },
-  { value: '600+', label: 'Git commits' },
+  { value: '200+', label: 'Git commits' },
 ];
 
 // Technical skills, as listed on the resume PDF.

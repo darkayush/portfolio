@@ -6,7 +6,7 @@ import { AnimatedText } from './AnimatedText';
 const stats = [
   { value: "3+", label: "Years Learning" },
   { value: "20+", label: "Projects Completed" },
-  { value: "600+", label: "Git Commits" }
+  { value: "200+", label: "Git Commits" }
 ];
 
 const skillCategories = [
