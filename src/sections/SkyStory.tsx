@@ -173,7 +173,7 @@ export const SkyStory: React.FC = () => {
     <section ref={ref} id="story" aria-label="From dusk to dawn" className="relative h-[460vh]">
       {/* Soft seam with the white section above; scrolls away once the sky pins. */}
       <div className="absolute inset-x-0 top-0 h-[28vh] z-10 bg-gradient-to-b from-white to-transparent pointer-events-none" />
-      <motion.div style={{ background }} className="sticky top-0 h-[100svh] w-full overflow-hidden">
+      <motion.div style={{ background }} className="sticky top-0 h-[100lvh] w-full overflow-hidden">
         <motion.div
           style={{ opacity: veil }}
           className="absolute inset-0 bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_55%,rgba(255,255,255,0.6)_100%)] pointer-events-none"
@@ -285,7 +285,7 @@ export const SkyStory: React.FC = () => {
         {/* Clock */}
         <motion.div
           style={{ color: labelColor, opacity: clockOpacity }}
-          className="absolute left-6 sm:left-10 bottom-6 sm:bottom-8 font-mono text-xs tracking-wider tabular-nums z-10"
+          className="absolute left-6 sm:left-10 bottom-[calc(100lvh-100svh+1.5rem)] sm:bottom-[calc(100lvh-100svh+2rem)] font-mono text-xs tracking-wider tabular-nums z-10"
         >
           <motion.span>{clock}</motion.span>
         </motion.div>
