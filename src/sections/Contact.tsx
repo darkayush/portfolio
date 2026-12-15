@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Phone } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
-import { EMAIL, LINKS, PHONE } from '../data';
+import { EMAIL, LINKS, PHONE, RESUME_PDF } from '../data';
 
 const DOCS = [
-  { label: 'Resume', href: LINKS.resume },
+  { label: 'Resume', href: RESUME_PDF },
 ];
 
 const SOCIALS = [

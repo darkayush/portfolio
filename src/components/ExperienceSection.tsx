@@ -36,7 +36,7 @@ export const ExperienceSection: React.FC = () => {
                 <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
                   <div>
                     <span className="text-purple-400 font-bold uppercase tracking-wider text-xs sm:text-sm">
-                      Full Stack Intern
+                      Frontend Developer Intern
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black uppercase mt-1 text-[#D7E2EA]">
                       Kalolwala & Associates Pvt. Ltd.

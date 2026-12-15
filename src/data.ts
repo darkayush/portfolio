@@ -4,7 +4,6 @@ export const EMAIL = 'ayusharma4321@gmail.com';
 export const PHONE = '+91 63964 91906';
 
 export const LINKS = {
-  resume: 'https://docs.google.com/document/d/1Ytj4S4zBwBRA-9tnNkmhKAaihPDTpQrxd8tEqZGOD60/edit?usp=sharing',
   github: 'https://github.com/darkayush',
   linkedin: 'https://www.linkedin.com/in/ayush-sharma-58666928a/',
   x: 'https://x.com/ayushsh27656863?s=11h',
@@ -25,7 +24,7 @@ export const STATS = [
 
 // Technical skills, as listed on the resume PDF.
 export const TECH_STACK = [
-  { group: 'Languages', color: '#F25C2A', items: ['C++', 'Java', 'JavaScript', 'Python', 'Bash', 'HTML', 'CSS'] },
+  { group: 'Languages', color: '#F25C2A', items: ['C++', 'Java', 'JavaScript', 'TypeScript', 'Python', 'Bash', 'Rust'] },
   {
     group: 'Frameworks',
     color: '#5B3FD1',
@@ -34,12 +33,12 @@ export const TECH_STACK = [
   {
     group: 'Data & Tools',
     color: '#1C6FA8',
-    items: ['PostgreSQL', 'pgvector', 'MongoDB', 'MySQL', 'Firebase', 'Supabase', 'AWS S3', 'Git'],
+    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Firebase', 'Supabase', 'AWS S3', 'Git'],
   },
   {
     group: 'Concepts',
     color: '#10B981',
-    items: ['REST APIs', 'JWT Auth', 'RAG', 'Google Gemini', 'Groq', 'Ethereum', 'AES Encryption', 'Responsive Design'],
+    items: ['JWT', 'RAG', 'Google Gemini', 'Groq', 'Ethereum', 'AES-256-GCM'],
   },
 ];
 
@@ -56,14 +55,13 @@ export const EXPERIENCE = [
     tint: '#FFF5CC',
     ink: '#E0A800',
     org: 'Kalolwala & Associates Pvt. Ltd.',
-    role: 'Full Stack Intern',
-    period: 'Jun 2025 — Nov 2025',
+    role: 'Frontend Developer Intern',
+    period: 'Jun 2025 — Jul 2025',
     place: 'Kolkata / Gurugram, India',
     points: [
-      'Built and shipped React-based corporate microsites with clean, semantic code and fluid loading states.',
-      'Maintained high-traffic production websites, resolving bugs and implementing feature requests.',
-      'Integrated GSAP and Framer Motion effects to build immersive, animation-heavy marketing landers.',
-      'Refactored legacy UI components to optimize page responsiveness, load times, and layout shifts.',
+      'Developed 15+ responsive corporate microsites in React, organizing page layouts into reusable components for desktop and mobile.',
+      'Built modular UI components and integrated Lenis, GSAP, and Framer Motion; refined animations and scrolling for smoother page performance.',
+      'Maintained the existing corporate website through Hostinger, updating content, layouts, and UI while checking responsive behavior.',
     ],
   },
   {
@@ -78,7 +76,7 @@ export const EXPERIENCE = [
     points: [
       'Core Computer Science: Data Structures, Analysis of Algorithms, Database Management Systems, and Web Engineering.',
       'Applying full stack frameworks (MERN stack, Firebase) and security concepts (AES-256 encryption, access control) in engineering labs.',
-      'Active in campus leadership and hackathons: SIH developer team captaincy and athletic sports coordinator.',
+      'Campus leadership: Lead for Judges & Public Relations at Smart India Hackathon 2025, and Volleyball Team Captain.',
     ],
   },
 ];
@@ -88,8 +86,8 @@ export const PROJECTS = [
     num: '01',
     name: 'DAC Expert System',
     category: 'Admin Dashboard',
-    desc: 'Disciplinary Action Committee management system for wardens and administrators with role-based workflows and complaint tracking.',
-    tags: ['RBAC', 'Dashboards', 'Workflows'],
+    desc: 'University case-management platform with 5 user roles and a 4-stage approval workflow from Warden to Admin, covering 1,658 students and around 5,000 cases. A RAG assistant on Google Gemini answers policy questions, and Groq handles Hindi-to-English voice input.',
+    tags: ['React 19', 'Express 5', 'PostgreSQL', 'Supabase', 'Gemini RAG'],
     url: 'https://dacexpertsys.up.railway.app',
     cta: 'Visit live site',
     panel: 'linear-gradient(145deg, #e4e7f1 0%, #d9dcea 100%)',
@@ -149,8 +147,8 @@ export const MILESTONES = [
     title: 'Smart India Hackathon',
     image: '/logos/milestones/sih-2025.png',
     tint: 'linear-gradient(160deg, #fde7d4 0%, #f6efe6 50%, #d9efdf 100%)', // brain orange to green
-    role: 'Leadership Team Coordinator',
-    desc: 'Coordinated development tracks and led team workflows for national-level software development solutions.',
+    role: 'Lead, Judges & Public Relations',
+    desc: 'Led judges coordination and public relations for Smart India Hackathon 2025 at BML Munjal University.',
     badge: 'SIH Leader',
     emoji: '🏆',
   },
@@ -159,7 +157,7 @@ export const MILESTONES = [
     image: '/logos/milestones/volleyball.png',
     imageScale: 0.7, // square logos read bigger than wide ones
     tint: 'linear-gradient(160deg, #dde4ff 0%, #eef0fb 50%, #fdf0c8 100%)', // ball blue to yellow
-    role: 'BML Munjal University Varsity Captain',
+    role: 'BML Munjal University · Apr–Dec 2025',
     desc: 'Led the university volleyball team in regional championships, organizing game strategy and weekly drills.',
     badge: 'Team Captain',
     emoji: '🏐',

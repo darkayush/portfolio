@@ -211,7 +211,7 @@ export const Hero: React.FC = () => {
             className="text-[15px] sm:text-[16px] leading-[1.75] text-muted"
           >
             Computer Science student at <Mark color="#1C6FA8">BML Munjal University</Mark>, building immersive
-            interfaces, scalable backends and secure systems. Previously a full stack intern at{' '}
+            interfaces, scalable backends and secure systems. Previously a frontend developer intern at{' '}
             <Mark color="#5B3FD1">Kalolwala &amp; Associates</Mark>. Lately I&apos;ve been building{' '}
             <Mark color="#10B981">NexLock</Mark>, a zero-knowledge password manager.
           </motion.p>
