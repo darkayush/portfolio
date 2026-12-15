@@ -220,3 +220,11 @@ html[data-sky='night'] .nav-pill .nav-link[data-active='true'] {
     animation: none;
   }
 }
+
+/* Swipe tracks: keep native scrolling, hide the bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
