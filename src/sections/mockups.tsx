@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FileText, Home, PieChart, RefreshCw, Shield, Upload } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /** Scale a fixed-size layout to fit its box, so a mockup reads like a screenshot at any width. */
@@ -411,119 +410,15 @@ export const DacExpertMockup: React.FC = () => {
 };
 
 /* ------------------------------------------------------------------ */
-/* NexVault: the dashboard of the live app                             */
+/* NexVault: screenshot preview of the live app                        */
 /* ------------------------------------------------------------------ */
 
-const NV_W = 600;
-const NV_H = 400;
-
-const NV_STATS = [
-  { icon: PieChart, label: 'Storage', value: '0 KB / 5120.0 MB', bar: true },
-  { icon: Upload, label: 'Total Files', value: '0', note: 'No files uploaded yet' },
-  { icon: Shield, label: 'Encryption', value: 'Client-side', note: 'Key backup: Backed up' },
-];
-
-export const NexVaultLiveMockup: React.FC = () => {
-  const { ref, scale } = useFitScale(NV_W, NV_H, 0.94, 0.92);
-
-  return (
-    <div
-      ref={ref}
-      className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[14px] bg-black font-sans"
-    >
-      <div
-        className="relative shrink-0 overflow-hidden rounded-[8px] bg-black text-white"
-        style={{ width: NV_W, height: NV_H, transform: `scale(${scale})` }}
-      >
-        {/* top bar */}
-        <div className="flex items-center justify-between border-b border-white/15 bg-[#0c0c0c] px-5 py-2.5">
-          <span className="flex items-center gap-2">
-            <img src="/projects/nexvault/logo.png" alt="" className="h-6 w-6 object-contain" />
-            <span className="text-[14px] font-bold tracking-tight">NexVault</span>
-          </span>
-          <span className="flex items-center gap-4 text-[9.5px] font-semibold">
-            <span className="flex items-center gap-1 rounded-md bg-white px-2.5 py-1.5 text-[#57b887]">
-              <Home className="h-3 w-3" /> Dashboard
-            </span>
-            <span className="flex items-center gap-1">
-              <Upload className="h-3 w-3" /> Upload File
-            </span>
-            <span className="flex items-center gap-1">
-              <Shield className="h-3 w-3" /> Access Control
-            </span>
-          </span>
-          <img src="/projects/nexvault/avatar.jpg" alt="" className="h-7 w-7 rounded-full object-cover" />
-        </div>
-
-        <div className="px-8 pt-4">
-          <div className="flex items-start justify-between">
-            <span>
-              <span className="block text-[15px] font-bold">Dashboard</span>
-              <span className="block text-[8px] text-white/60">Overview of your NexVault account</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="rounded-md bg-[#111] px-2.5 py-1.5 text-[8.5px]">Manage Access</span>
-              <span className="grid h-6 w-6 place-items-center rounded-md border border-white/15">
-                <RefreshCw className="h-3 w-3" />
-              </span>
-            </span>
-          </div>
-
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {NV_STATS.map((s) => (
-              <div key={s.label} className="rounded-lg bg-[#0e0e0e] px-3 py-2.5">
-                <div className="flex items-center gap-2">
-                  <s.icon className="h-4 w-4 text-white/85" />
-                  <span>
-                    <span className="block text-[7.5px] text-white/75">{s.label}</span>
-                    <span className="block text-[10.5px] font-bold">{s.value}</span>
-                  </span>
-                </div>
-                {s.bar ? (
-                  <div className="mt-2.5 h-1.5 rounded-full bg-[#1c1c1c]" />
-                ) : (
-                  <div className="mt-2 text-[7.5px] text-white/60">{s.note}</div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-3.5 flex items-center justify-between">
-            <span className="flex items-center gap-2">
-              <span className="text-[13px] font-bold">My Files</span>
-              <span className="rounded-full bg-[#1a1a1a] px-2 py-0.5 text-[7.5px]">0 files</span>
-            </span>
-            <span className="rounded-md bg-[#57b887] px-2.5 py-1.5 text-[8.5px] font-semibold">+ Upload New File</span>
-          </div>
-
-          <div className="mt-2.5 flex h-[118px] flex-col items-center justify-center rounded-lg bg-[#0e0e0e]">
-            <FileText className="h-7 w-7 text-white/80" strokeWidth={1.6} />
-            <span className="mt-2 text-[8.5px] text-white/85">No files uploaded yet</span>
-            <span className="mt-2 rounded-md bg-[#57b887] px-3 py-1.5 text-[8.5px] font-semibold">
-              Upload Your First File
-            </span>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-[2fr_1fr] gap-2.5">
-            <div className="rounded-lg bg-[#0e0e0e] px-3 pt-2.5 pb-6">
-              <span className="block text-[10px] font-bold">Node health &amp; sync</span>
-              <div className="mt-2 flex items-end justify-between text-[8px]">
-                <span>
-                  <span className="block font-semibold">Replicas: 3</span>
-                  <span className="block text-white/60">Online nodes: 3</span>
-                </span>
-                <span className="text-right">
-                  <span className="block text-white/60">Last sync</span>
-                  <span className="block font-semibold">2m ago</span>
-                </span>
-              </div>
-            </div>
-            <div className="rounded-lg bg-[#0e0e0e] px-3 pt-2.5">
-              <span className="block text-[10px] font-bold">Recent Files</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+export const NexVaultLiveMockup: React.FC = () => (
+  <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-[14px] bg-[#0a0a0a]">
+    <img
+      src="/projects/nexvault/preview.jpg"
+      alt="NexVault landing page showing encrypted storage with proof on-chain"
+      className="w-full h-full object-contain"
+    />
+  </div>
+);
