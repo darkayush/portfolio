@@ -14,7 +14,13 @@ export const LINKS = {
 // Served from /public: the hero printer downloads and opens this PDF.
 export const RESUME_PDF = '/resume/Ayush_Sharma_Resume.pdf';
 
-export const ROLES = ['Full Stack Developer', 'Frontend Engineer', 'Cybersecurity', 'Blockchain Developer'];
+export const ROLES = [
+  'Product Designer',
+  'UI/UX Designer',
+  'Frontend Developer',
+  'Full Stack Developer',
+  'Cybersecurity & Systems',
+];
 
 export const STATS = [
   { value: '3+', label: 'Years learning' },
@@ -106,8 +112,8 @@ export const PROJECTS = [
     num: '03',
     name: 'NexVault',
     category: 'Security / Cloud',
-    desc: 'Blockchain-assisted cloud storage system using AWS S3, Ethereum, Node.js, and AES-256 encryption.',
-    tags: ['AWS S3', 'Ethereum', 'Node.js', 'AES-256'],
+    desc: 'Encrypted cloud storage using client-side AES-256-GCM encryption, AWS S3 ciphertext storage, SHA-256 integrity checks anchored on Ethereum Sepolia, MetaMask wallet-based sharing with grant/revoke access, and Firebase Authentication.',
+    tags: ['AES-256-GCM', 'AWS S3', 'Ethereum Sepolia', 'MetaMask', 'React 19'],
     url: 'https://nexvault.up.railway.app',
     cta: 'Visit live site',
     panel: 'linear-gradient(145deg, #101312 0%, #070807 100%)',

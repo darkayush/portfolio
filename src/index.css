@@ -171,6 +171,34 @@ html[data-sky='night'] .nav-pill .nav-link[data-active='true'] {
   color: #ffffff;
 }
 
+.nav-pill .mobile-nav-item {
+  color: rgba(17, 17, 17, 0.8);
+}
+
+.nav-pill .mobile-nav-item:hover {
+  background: rgba(17, 17, 17, 0.05);
+  color: #111111;
+}
+
+.nav-pill .mobile-nav-item[data-active='true'] {
+  background: #111111;
+  color: #ffffff;
+}
+
+html[data-sky='night'] .nav-pill .mobile-nav-item {
+  color: rgba(242, 242, 247, 0.8);
+}
+
+html[data-sky='night'] .nav-pill .mobile-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+html[data-sky='night'] .nav-pill .mobile-nav-item[data-active='true'] {
+  background: #ffffff;
+  color: #111111;
+}
+
 /* ---------- Sky scene ---------- */
 .star {
   position: absolute;

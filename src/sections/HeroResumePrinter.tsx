@@ -13,6 +13,7 @@ import {
 } from 'framer-motion';
 import { Download, FileText, X } from 'lucide-react';
 import { LINKS, RESUME_PDF } from '../data';
+import curlyArrow from '../assets/curly-arrow.png';
 import { MiniResume } from './MiniResume';
 import { sideSlot } from './heroLayout';
 
@@ -337,22 +338,62 @@ export const HeroResumePrinter: React.FC<{ onOpenChange?: (open: boolean) => voi
                 Say hi
                 <span className="inline-block transition-transform group-hover:rotate-12">👋</span>
               </motion.a>
-              <motion.button
-                ref={resumeBtnRef}
-                layoutId="printer-shell"
-                type="button"
-                onClick={open}
-                aria-label="Resume: print a preview"
-                aria-disabled={phase !== 'idle'}
-                transition={morphT}
-                style={{ borderRadius: 24, background: '#111111' }}
-                className="group inline-flex items-center gap-2 hover:!bg-black px-7 py-3.5 text-sm font-semibold text-white active:scale-95"
-              >
-                <motion.span layout="position" className="inline-flex items-center gap-2">
-                  Resume
-                  <FileText className="w-4 h-4" />
-                </motion.span>
-              </motion.button>
+              <div className="relative">
+                <motion.button
+                  ref={resumeBtnRef}
+                  layoutId="printer-shell"
+                  type="button"
+                  onClick={open}
+                  aria-label="Resume: print a preview"
+                  aria-disabled={phase !== 'idle'}
+                  transition={morphT}
+                  style={{ borderRadius: 24, background: '#111111' }}
+                  className="group inline-flex items-center gap-2 hover:!bg-black px-7 py-3.5 text-sm font-semibold text-white active:scale-95"
+                >
+                  <motion.span layout="position" className="inline-flex items-center gap-2">
+                    Resume
+                    <FileText className="w-4 h-4" />
+                  </motion.span>
+                </motion.button>
+
+                <motion.div
+                  aria-hidden
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15 } }}
+                  transition={{ duration: reduce ? 0 : 0.45, ease, delay: reduce ? 0 : 0.25 }}
+                  className="pointer-events-none select-none absolute left-full top-0 hidden sm:block h-full w-[140px]"
+                >
+                  <img
+                    src={curlyArrow}
+                    alt=""
+                    draggable={false}
+                    className="absolute left-2 -top-1.5 w-[34px] max-w-none h-auto -scale-x-100 opacity-85"
+                  />
+                  <span className="absolute left-[24px] -top-[25px] whitespace-nowrap font-serif italic text-[14px] leading-none text-muted -rotate-2">
+                    have a look here
+                  </span>
+                </motion.div>
+
+                <motion.div
+                  aria-hidden
+                  initial={{ opacity: 0, y: -2 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15 } }}
+                  transition={{ duration: reduce ? 0 : 0.45, ease, delay: reduce ? 0 : 0.25 }}
+                  className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 top-full mt-1 flex sm:hidden items-center gap-1"
+                >
+                  <img
+                    src={curlyArrow}
+                    alt=""
+                    draggable={false}
+                    className="w-6 h-auto rotate-[-115deg] opacity-80 shrink-0"
+                  />
+                  <span className="whitespace-nowrap font-serif italic text-[13px] leading-none text-muted -rotate-2">
+                    have a look here
+                  </span>
+                </motion.div>
+              </div>
             </motion.div>
           ) : (
             <motion.div key="printer" className="relative" style={{ width: PRINTER_W }}>

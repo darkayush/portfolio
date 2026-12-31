@@ -15,8 +15,15 @@ const MOCKUPS: Record<string, React.FC> = {
 
 type Project = (typeof PROJECTS)[number];
 
+const CASE_STUDY_ROUTES: Record<string, string> = {
+  'DAC Expert System': '#/design/dac-expert-system',
+  NexLock: '#/design/nexlock',
+  NexVault: '#/design/nexvault',
+};
+
 const ProjectCard: React.FC<{ p: Project; className?: string }> = ({ p, className = '' }) => {
   const Mockup = MOCKUPS[p.name];
+  const caseStudyHref = CASE_STUDY_ROUTES[p.name];
   return (
     <article
       className={`shrink-0 rounded-[24px] bg-[#F6F6F6] p-3 sm:p-4 grid md:grid-cols-[1.3fr_1fr] gap-4 md:gap-8 items-center ${className}`}
@@ -49,15 +56,26 @@ const ProjectCard: React.FC<{ p: Project; className?: string }> = ({ p, classNam
             </span>
           ))}
         </div>
-        <a
-          href={p.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink border-b border-ink/20 hover:border-ink pb-0.5 transition-colors"
-        >
-          {p.cta}
-          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-ink border-b border-ink/20 hover:border-ink pb-0.5 transition-colors"
+          >
+            {p.cta}
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+          {caseStudyHref && (
+            <a
+              href={caseStudyHref}
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink border-b border-transparent hover:border-ink/30 pb-0.5 transition-colors"
+            >
+              UI/UX case study
+              <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -112,7 +130,7 @@ const SwipeProjects: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="relative pt-24 sm:pt-28 pb-12">
+    <section id="projects" className="relative z-10 -mt-[22vh] bg-white pt-24 sm:pt-28 pb-12">
       <Header current={current} />
       <div
         ref={trackRef}
@@ -166,7 +184,12 @@ const PinnedProjects: React.FC = () => {
   });
 
   return (
-    <section ref={sectionRef} id="projects" className="relative" style={{ height: `calc(100svh + ${distance}px)` }}>
+    <section
+      ref={sectionRef}
+      id="projects"
+      className="relative z-10 -mt-[22vh] bg-white"
+      style={{ height: `calc(100svh + ${distance}px)` }}
+    >
       <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col">
         <div className="pt-24 sm:pt-28">
           <Header current={current} />

@@ -8,7 +8,9 @@ export const scrollToId = (id: string) => {
   const el = id === 'top' ? null : document.getElementById(id);
   if (id !== 'top' && !el) return;
 
-  const target = el ? el.getBoundingClientRect().top + window.scrollY - 20 : 0;
+  const marginTop = el ? parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0 : 0;
+  const offset = Math.max(20, marginTop);
+  const target = el ? el.getBoundingClientRect().top + window.scrollY - offset : 0;
   const dist = target - window.scrollY;
   const vh = window.innerHeight;
 

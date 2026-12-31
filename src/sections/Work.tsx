@@ -3,7 +3,7 @@ import { FadeIn } from '../components/FadeIn';
 import { EXPERIENCE } from '../data';
 
 export const Work: React.FC = () => (
-  <section id="work" className="relative z-10 -mt-[22vh] bg-white px-6 sm:px-10 pt-10 sm:pt-12 pb-24 sm:pb-32">
+  <section id="work" className="relative bg-white px-6 sm:px-10 py-24 sm:py-32 border-t border-black/[0.06]">
     <div className="max-w-6xl mx-auto">
       <FadeIn y={20}>
         <p className="eyebrow">Experience</p>
